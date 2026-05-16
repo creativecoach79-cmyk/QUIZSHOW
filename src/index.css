@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #f1f5f9;
+
+  /* 기본 어두운 보라색 배경 */
+  background-color: #0d0a1e;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 15% 15%, rgba(79,70,229,0.30) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 85% 85%, rgba(124,58,237,0.25) 0%, transparent 70%);
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+/* ── 보드 셀 ── */
+.board-cell {
+  background: linear-gradient(145deg, #4338ca 0%, #6d28d9 100%);
+  border: 2px solid rgba(167,139,250,0.35);
+  box-shadow:
+    0 4px 18px rgba(99,60,220,0.50),
+    inset 0 1px 0 rgba(255,255,255,0.15);
+  color: #fbbf24;
+  cursor: pointer;
+  transition: transform 0.13s ease, box-shadow 0.13s ease, background 0.13s ease;
+}
+.board-cell:hover {
+  background: linear-gradient(145deg, #6366f1 0%, #8b5cf6 100%);
+  box-shadow:
+    0 8px 32px rgba(99,60,220,0.70),
+    0 0 28px rgba(251,191,36,0.22),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+  transform: scale(1.05) translateY(-2px);
+  border-color: rgba(196,181,253,0.6);
+}
+.board-cell:active { transform: scale(0.97); }
+
+/* ── 그라데이션 황금 텍스트 ── */
+.text-gold {
+  background: linear-gradient(90deg, #fbbf24, #fb923c, #fbbf24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 8px rgba(251,191,36,0.45));
+}
+
+/* ── 애니메이션 ── */
+@keyframes floatIn {
+  from { opacity:0; transform: translateY(18px) scale(0.96); }
+  to   { opacity:1; transform: translateY(0) scale(1); }
+}
+@keyframes popIn {
+  0%   { transform: scale(0.5); opacity:0; }
+  65%  { transform: scale(1.08); }
+  100% { transform: scale(1);   opacity:1; }
+}
+@keyframes shimmer {
+  0%,100% { opacity:1; }
+  50%      { opacity:0.55; }
+}
+@keyframes sparkle {
+  0%,100% { transform: scale(1) rotate(0deg); }
+  30%      { transform: scale(1.25) rotate(8deg); }
+  70%      { transform: scale(0.85) rotate(-6deg); }
+}
+
+.anim-float-in { animation: floatIn 0.38s ease-out forwards; }
+.anim-pop-in   { animation: popIn   0.45s cubic-bezier(.36,.07,.19,.97) forwards; }
+.anim-shimmer  { animation: shimmer 1.4s ease-in-out infinite; }
+.anim-sparkle  { animation: sparkle 0.9s ease-in-out infinite; }
